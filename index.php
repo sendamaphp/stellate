@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/vendor/autoload.php';
 
 use Sendama\Engine\Game;
+use Sendama\Engine\Game;
 use App\Scenes\TitleScene;
 use App\Scenes\GameScene;
 use App\Scenes\GameOverScene;
