@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Scenes;
 
-use Sendama\Engine\Core\Scenes\Scene;
+use Sendama\Engine\Core\Scenes\AbstractScene;
 use Sendama\Engine\Core\Input;
 use App\Game\Maze;
 use App\Entities\Player;
@@ -19,7 +19,7 @@ use App\Entities\Player;
  * - Win condition checking
  * - HUD rendering
  */
-class GameScene extends Scene
+class GameScene extends AbstractScene
 {
     private Maze $maze;
     private Player $player;

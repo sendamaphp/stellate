@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Scenes;
 
-use Sendama\Engine\Core\Scenes\Scene;
+use Sendama\Engine\Core\Scenes\AbstractScene;
 use Sendama\Engine\Core\Input;
 
 /**
@@ -12,13 +12,13 @@ use Sendama\Engine\Core\Input;
  * 
  * Simple scene offering return to title or retry.
  */
-class GameOverScene extends Scene
+class GameOverScene extends AbstractScene
 {
     private string $reason = 'Mission Aborted';
     
     public function awake(): void
     {
-        $this->reason = $this->game->getData('gameover_reason') ?? 'Mission Aborted';
+        $this->reason = $this->game?->getData('gameover_reason') ?? 'Mission Aborted';
     }
     
     public function update(float $deltaTime): void

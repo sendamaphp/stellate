@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Scenes;
 
-use Sendama\Engine\Core\Scenes\Scene;
+use Sendama\Engine\Core\Scenes\AbstractScene;
 use Sendama\Engine\Core\Input;
 
 /**
@@ -12,14 +12,14 @@ use Sendama\Engine\Core\Input;
  * 
  * Displays completion stats and offers replay/quit options.
  */
-class VictoryScene extends Scene
+class VictoryScene extends AbstractScene
 {
     private array $stats = [];
     
     public function awake(): void
     {
         // Retrieve stats from game data
-        $this->stats = $this->game->getData('victory_stats') ?? [
+        $this->stats = $this->game?->getData('victory_stats') ?? [
             'moves' => 0,
             'time' => 0
         ];
